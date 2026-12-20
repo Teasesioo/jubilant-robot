@@ -1,0 +1,141 @@
+# CustomWorldGeneration configuration for Paper 1.21.11
+# Reloadable via /cwg reload (terrain noise changes affect newly generated chunks only).
+
+integration:
+  terraform:
+    # REPLACE: CustomWorldGeneration is the primary ChunkGenerator (recommended, avoids conflicts).
+    # HYBRID_POPULATOR: Keep TerraformGenerator's base terrain and layer CWG trees, structures, villages & winter.
+    # AUTO: Automatically use REPLACE unless bukkit.yml explicitly assigns TerraformGenerator to a loaded world.
+    mode: REPLACE
+    warn-if-conflict: true
+  # World names managed by winter weather & hybrid hooks (empty = all NORMAL overworlds).
+  managed-worlds:
+    - world
+
+features:
+  custom-terrain: true
+  custom-trees: true
+  custom-villages: true
+  custom-structures: true
+  abandoned-buildings: true
+  winter-atmosphere: true
+  winter-weather: true
+  rocky-coastlines: true
+  rivers-and-islands: true
+
+terrain:
+  # Base sea level in Y coordinates (default vanilla is 62).
+  sea-level: 62
+  # Base valley/plains height above sea level.
+  base-height: 70
+  # Multiplier for mountain ridge height (1.0 = tall, 1.5 = extreme alpine peaks).
+  mountain-scale: 1.35
+  # Maximum terrain elevation cap (world max build height is 319).
+  max-height: 248
+  # Scale of continents and biome zones (higher = larger biomes).
+  continent-scale: 0.00085
+  # Scale of mountain ridges and cliffs.
+  ridge-scale: 0.0024
+  # Intensity of sharp cliffs and gorges (0.0 - 1.5).
+  cliff-sharpness: 1.15
+  # Cave carving enabled in custom terrain.
+  caves: true
+  # Snowline elevation where rock transitions heavily into snow/ice.
+  snowline-height: 118
+  # Altitude threshold above which exposed rock dominates slopes.
+  rock-slope-threshold: 3
+
+trees:
+  # Global multiplier for tree density per chunk (0.0 - 2.0).
+  density-multiplier: 1.0
+  # Base spawn chances per chunk (0.0 - 1.0).
+  spruce-chance: 0.92
+  birch-chance: 0.85
+  sakura-chance: 0.70
+  autumn-chance: 0.65
+  organic-chance: 0.75
+  # Enable individual visual varieties inspired by custom builds.
+  varieties:
+    tall-narrow-spruce: true
+    wide-low-spruce: true
+    gnarled-spruce: true
+    sparse-asymmetric-spruce: true
+    slender-mottled-spruce: true
+    detailed-birch: true
+    curved-branching-birch: true
+    broad-canopy-birch: true
+    sakura-compact: true
+    sakura-curved: true
+    sakura-tall-tiered: true
+    autumn-sweeping: true
+    decorative-organic: true
+    twin-trunk-organic: true
+  # Add snow caps on top of tree foliage.
+  snow-on-leaves: true
+
+villages:
+  enabled: true
+  # Approximate spacing in chunks (larger = rarer villages).
+  grid-size-chunks: 26
+  # Chance inside each eligible grid cell (0.0 - 1.0).
+  spawn-chance: 0.42
+  # Minimum distance between villages in blocks.
+  min-distance-blocks: 380
+  # House count range per village.
+  min-houses: 5
+  max-houses: 10
+  # Include windmills, bridges, wells, lanterns and terraced wheat fields.
+  include-windmills: true
+  include-fields: true
+  include-lanterns: true
+
+structures:
+  enabled: true
+  # Approximate grid cell size in chunks.
+  grid-size-chunks: 13
+  # Chance per eligible grid cell (0.0 - 1.0).
+  spawn-chance: 0.30
+  # Minimum distance between any two structures in blocks.
+  min-distance-blocks: 165
+  weights:
+    stone-tower: 14
+    abandoned-watchtower: 12
+    forest-cabin: 16
+    small-hut: 18
+    old-windmill: 8
+    coastal-ruin: 10
+    small-ruins: 16
+    abandoned-camp: 18
+    forest-stone-shrine: 12
+    abandoned-settlement: 6
+
+abandoned:
+  enabled: true
+  # Extra multiplier applied to abandoned structure weights.
+  frequency-multiplier: 1.0
+
+loot:
+  enabled: true
+  # Min and max item stacks placed in structure chests.
+  min-rolls: 3
+  max-rolls: 7
+  # Multiplier for rare item chance (0.1 - 3.0).
+  rare-chance-multiplier: 1.0
+  # Global cap on high-value items per chest.
+  max-valuable-items: 1
+
+winter:
+  # Convert biome rain/thunderstorms into natural snowfall via cold/snowy biomes.
+  snow-instead-of-rain: true
+  # Cover suitable solid outdoor surfaces with layered snow.
+  snow-layers-enabled: true
+  # Smoothly vary snow thickness across terrain (1..3 layers on peaks/slopes).
+  variable-snow-depth: true
+  # Freeze shallow open surface water (rivers/coasts/ponds) gently.
+  freeze-surface-water: true
+  # Probability that weather transitions stay snowing instead of clear (0.0 - 1.0).
+  snow-weather-bias: 0.65
+  # Check interval in seconds for keeping active storms snowy in managed worlds.
+  weather-check-seconds: 30
+  # Prevent non-snowy biome rain particles by gently applying frost/snow ground accents.
+  snow-on-structures: true
